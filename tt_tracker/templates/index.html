@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Table Tennis Tracker</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+</head>
+<body>
+
+<div class="shell">
+    <header class="topbar">
+        <div class="brand">
+            <div class="brandMark"></div>
+            <div>
+                <div class="brandTitle">TT Coach</div>
+                <div class="brandSub">TrackNetV3 ball tracking</div>
+            </div>
+        </div>
+    </header>
+
+    <main class="grid">
+        <section class="card">
+            <h2>Upload a video</h2>
+            <p class="muted">Upload a table tennis clip. We’ll run GPU inference and render an output video with the tracked ball.</p>
+
+            <div class="controls">
+                <label class="file">
+                    <input type="file" id="videoInput" accept="video/*" />
+                    <span class="fileBtn">Choose video</span>
+                    <span class="fileName" id="fileName">No file selected</span>
+                </label>
+                <button class="btn primary" id="uploadBtn" onclick="upload()">Run tracking</button>
+            </div>
+
+            <div id="progressPanel" class="progressPanel">
+                <progress id="uploadProgress" value="0" max="100"></progress>
+                <div id="statusText" class="statusText"></div>
+            </div>
+
+            <div class="split">
+                <div>
+                    <h3>Input preview</h3>
+                    <video id="inputVideo" class="video" controls playsinline></video>
+                </div>
+                <div>
+                    <h3>Output video</h3>
+                    <video id="outputVideo" class="video" controls playsinline></video>
+                </div>
+            </div>
+        </section>
+
+        <aside class="card side">
+            <h2>Trajectory</h2>
+            <p class="muted">Points are split by left/right side of the frame.</p>
+            <div id="heatmapContainer" class="heatmapContainer">
+                <canvas id="heatmap"></canvas>
+            </div>
+            <div class="meta" id="meta"></div>
+        </aside>
+    </main>
+</div>
+
+<script src="/static/script.js"></script>
+
+</body>
+</html>
