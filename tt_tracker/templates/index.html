@@ -21,7 +21,7 @@
     <main class="grid">
         <section class="card">
             <h2>Upload a video</h2>
-            <p class="muted">Upload a table tennis clip. We’ll run GPU inference and render an output video with the tracked ball.</p>
+            <p class="muted">Upload a table tennis clip. We’ll run inference and stream the detection in real time in a new tab.</p>
 
             <div class="controls">
                 <label class="file">
@@ -43,17 +43,17 @@
                     <video id="inputVideo" class="video" controls playsinline></video>
                 </div>
                 <div>
-                    <h3>Output video</h3>
-                    <video id="outputVideo" class="video" controls playsinline></video>
+                    <h3>Live detection</h3>
+                    <img id="stream" class="video" alt="Live detection stream" />
                 </div>
             </div>
         </section>
 
         <aside class="card side">
-            <h2>Trajectory</h2>
-            <p class="muted">Points are split by left/right side of the frame.</p>
-            <div id="heatmapContainer" class="heatmapContainer">
-                <canvas id="heatmap"></canvas>
+            <h2>Table map</h2>
+            <p class="muted">Player 1 heatmap (red), Player 2 (blue). Drop points highlighted.</p>
+            <div class="heatmapContainer">
+                <canvas id="tableMap"></canvas>
             </div>
             <div class="meta" id="meta"></div>
         </aside>
